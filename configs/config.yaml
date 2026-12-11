@@ -1,0 +1,75 @@
+seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  movielens_dir: data/movielens
+  catalog_path: data/processed/movies.parquet
+  data_quality_report_path: reports/data_quality.md
+  min_votes: 100
+  min_catalog_size: 100000
+  fallback_vote_thresholds: [100, 50, 25, 10, 5, 0]
+  top_cast_limit: 5
+  chunk_size: 250000
+  imdb_base_url: https://datasets.imdbws.com
+  imdb_files:
+    - title.basics.tsv.gz
+    - title.ratings.tsv.gz
+    - title.crew.tsv.gz
+    - title.principals.tsv.gz
+    - name.basics.tsv.gz
+  tmdb_dataset_url: https://huggingface.co/datasets/ada-datadruids/full_tmdb_movies_dataset/resolve/main/TMDB_movie_dataset_v11.csv
+  tmdb_dataset_sha256: a9c84f718dd5c02bc2e971656ee706f28aa0257b78d552a50cc9e91fdca1ef46
+  tmdb_local_path: null
+  tmdb_api_enrich: false
+  tmdb_api_max_requests: 500
+  movielens_variant: 25m  # "small" (ml-latest-small) or "25m" (ml-25m)
+  movielens_urls:
+    small: https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
+    "25m": https://files.grouplens.org/datasets/movielens/ml-25m.zip
+  movielens_hf_25m_base: https://huggingface.co/datasets/terkyz/ML-25m/resolve/main
+
+features:
+  tfidf_max_features: 25000
+  tfidf_min_df: 5
+  tfidf_max_df: 0.6
+  text_svd_dims: 192
+  use_sentence_embeddings: false
+  sentence_model_name: all-MiniLM-L6-v2
+  people_max_features: 10000
+  people_min_df: 5
+  people_svd_dims: 64
+  bayesian_m: 100.0
+  bayesian_m_percentile: 0.75
+  weights:
+    genre: 1.0
+    text: 1.5
+    people: 0.5
+    numeric: 0.3
+
+retrieval:
+  artifacts_dir: artifacts
+  use_ann: false
+  candidate_pool_size: 400
+  default_n: 10
+  min_n: 10
+  max_n: 100
+  mmr_lambda: 0.75
+  dedup_franchise: true
+  similarity_weight: 0.70
+  rating_weight: 0.20
+  popularity_weight: 0.10
+  recency_weight: 0.00
+  hybrid_alpha: 0.50
+  use_dynamic_alpha: true
+
+evaluation:
+  positive_rating_threshold: 4.0
+  min_user_ratings: 10
+  test_ratio: 0.2
+  split: global_time  # "global_time" (leakage-free cutoff) or "per_user"
+  k: 10
+  max_eval_users: 1000
+  random_search_trials: 35
+  cf_max_users: 25000
+  benchmarks_report_path: reports/benchmarks.md

@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entertainment-engine"
+version = "2.0.0"
+description = "Scalable content-based movie recommender system over 100k+ films"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "certifi==2026.11.20",
+    "fastapi==0.165.2",
+    "httpx==0.29.0",
+    "joblib==1.6.0",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+    "pydantic==2.14.4",
+    "PyYAML==6.0.4",
+    "rapidfuzz==3.14.7",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "tqdm==4.70.1",
+    "typer==0.29.3",
+    "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "types-PyYAML",
+]
+ann = [
+    "hnswlib>=0.8.0",
+]
+embeddings = [
+    "sentence-transformers>=3.0.0",
+]
+ranker = [
+    "lightgbm>=4.0.0",
+    "matplotlib>=3.7.0",
+]
+notebooks = [
+    "ipykernel>=6.0.0",
+    "matplotlib>=3.7.0",
+    "nbconvert>=7.0.0",
+]
+
+[project.scripts]
+entertainment-engine = "entertainment_engine.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra -q"
